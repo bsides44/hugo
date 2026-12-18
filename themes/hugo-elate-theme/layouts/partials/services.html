@@ -113,14 +113,5 @@
 				btn.textContent = open ? 'Less' : 'More';
 			});
 		});
-		// In-page buttons (e.g. "Let's Chat" -> #fh5co-contact) smooth scroll, matching the nav menu
-		document.querySelectorAll('#fh5co-services .services-btn[href^="#"]').forEach(function (link) {
-			link.addEventListener('click', function (event) {
-				var target = document.getElementById(link.getAttribute('href').slice(1));
-				if (!target) return;
-				event.preventDefault();
-				target.scrollIntoView({ behavior: 'smooth' });
-			});
-		});
 	</script>
 </section>

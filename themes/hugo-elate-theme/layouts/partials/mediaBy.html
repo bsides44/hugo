@@ -54,14 +54,10 @@
 		<div class="row media-grid">
 			{{ range $written }}
 			<div class="col-md-6 col-xs-12 media-item">
-				<ul>
-					<li>
-						<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
-							<span class="media-title">{{ .title }}</span>
-						</a>
-						<p class="media-date">{{ .date }}</p>
-					</li>
-				</ul>
+				<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+					<span class="media-title">{{ .title }}</span>
+					<span class="media-date">{{ .date }}</span>
+				</a>
 			</div>
 			{{ end }}
 		</div>
@@ -74,14 +70,10 @@
 		<div class="row media-grid">
 			{{ range $stitch }}
 			<div class="col-md-6 col-xs-12 media-item">
-				<ul>
-					<li>
-						<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
-							<span class="media-title">{{ .title }}</span>
-						</a>
-						<p class="media-date">{{ .date }}</p>
-					</li>
-				</ul>
+				<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+					<span class="media-title">{{ .title }}</span>
+					<span class="media-date">{{ .date }}</span>
+				</a>
 			</div>
 			{{ end }}
 		</div>
@@ -94,14 +86,10 @@
 		<div class="row media-grid">
 			{{ range $devacademy }}
 			<div class="col-md-6 col-xs-12 media-item">
-				<ul>
-					<li>
-						<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
-							<span class="media-title">{{ .title }}</span>
-						</a>
-						<p class="media-date">{{ .date }}</p>
-					</li>
-				</ul>
+				<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+					<span class="media-title">{{ .title }}</span>
+					<span class="media-date">{{ .date }}</span>
+				</a>
 			</div>
 			{{ end }}
 		</div>
@@ -115,18 +103,39 @@
 		<div class="row media-grid">
 			{{ range $other }}
 			<div class="col-md-6 col-xs-12 media-item">
-				<ul>
-					<li>
-						<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
-							<span class="media-title">{{ .title }}</span>
-						</a>
-						<p class="media-date">{{ .date }}</p>
-					</li>
-				</ul>
+				<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+					<span class="media-title">{{ .title }}</span>
+					<span class="media-date">{{ .date }}</span>
+				</a>
 			</div>
 			{{ end }}
 		</div>
 		{{ end }}
 
 	</div>
+	<style>
+		/* Card layout to match the Media section; flex rows keep the two columns aligned */
+		#fh5co-mediaTwo .media-grid { display: flex; flex-wrap: wrap; margin-bottom: 1em; }
+		#fh5co-mediaTwo .media-grid:before,
+		#fh5co-mediaTwo .media-grid:after { display: none; }
+		#fh5co-mediaTwo .media-item { display: flex; margin-bottom: 1.25em; }
+		#fh5co-mediaTwo .media-item a {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+			padding: 1em 1.25em;
+			border: 1px solid #52d3aa;
+			border-radius: 4px;
+			text-decoration: none;
+			transition: border-color 0.2s, background 0.2s;
+		}
+		#fh5co-mediaTwo .media-item a:hover,
+		#fh5co-mediaTwo .media-item a:focus-visible {
+			border-color: #3bb58e;
+			background: rgba(82, 211, 170, 0.08);
+			text-decoration: none;
+		}
+		#fh5co-mediaTwo .media-title { font-size: 0.95em; font-weight: 600; line-height: 1.4; margin-bottom: 0.4em; }
+		#fh5co-mediaTwo .media-date { font-size: 0.8em; color: rgba(0, 0, 0, 0.45); margin-top: auto; }
+	</style>
 </section>

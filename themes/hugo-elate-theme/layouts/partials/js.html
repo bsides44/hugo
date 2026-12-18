@@ -20,3 +20,54 @@
 	<script src="js/leaflet-map.js"></script>
 	<!-- Main JavaScript -->
 	<script src="js/main.js"></script>
+
+	<!-- Clean section URLs: links to #fh5co-work show and share as #work, and smooth scroll -->
+	<script>
+		(function () {
+			var PREFIX = 'fh5co-';
+
+			// "#work" or "#fh5co-work" -> the section element, if there is one
+			function sectionFor(hash) {
+				var name = decodeURIComponent((hash || '').replace(/^#/, ''));
+				if (!name) return null;
+				if (name.indexOf(PREFIX) === 0) name = name.slice(PREFIX.length);
+				return document.getElementById(PREFIX + name);
+			}
+
+			function cleanHash(el) {
+				return '#' + el.id.slice(PREFIX.length);
+			}
+
+			// Show clean URLs on hover and when links are copied
+			document.querySelectorAll('a[href^="#' + PREFIX + '"]').forEach(function (a) {
+				var el = sectionFor(a.getAttribute('href'));
+				if (el) a.setAttribute('href', cleanHash(el));
+			});
+
+			document.addEventListener('click', function (event) {
+				if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+				var a = event.target.closest('a[href^="#"]');
+				if (!a) return;
+				var el = sectionFor(a.getAttribute('href'));
+				if (!el) return;
+				event.preventDefault();
+				var hash = cleanHash(el);
+				if (location.hash !== hash) history.pushState(null, '', hash);
+				el.scrollIntoView({ behavior: 'smooth' });
+			});
+
+			// Back/forward between sections
+			window.addEventListener('popstate', function () {
+				var el = sectionFor(location.hash);
+				if (el) el.scrollIntoView({ behavior: 'smooth' });
+			});
+
+			// Arriving on a shared link like /#work (or an old /#fh5co-work)
+			window.addEventListener('load', function () {
+				var el = sectionFor(location.hash);
+				if (!el) return;
+				history.replaceState(null, '', cleanHash(el));
+				el.scrollIntoView();
+			});
+		})();
+	</script>
