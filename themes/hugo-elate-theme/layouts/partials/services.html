@@ -18,13 +18,35 @@
 		<div class="row four-items">
 			{{ range first 2 (after $start $items) }}
 			<div class="col-md-6 col-xs-12 fh5co-service to-animate">
+				{{ if .image }}
+				<div class="service-image">
+					<img src="{{ .image }}" alt="{{ .title }}" class="img-responsive">
+				</div>
+				{{ end }}
 				<i class="icon to-animate-2 {{ .icon | markdownify }}"></i>
 				<h3>{{ .title | markdownify }}</h3>
-				<div class="service-description">{{ .description | replaceRE `(^|[^*])\*([^*\s][^*\n]*?)\*` "${1}**${2}**" | replaceRE `([^\n])\n` "${1}  \n" | markdownify }}</div>
+				{{ $marker := "*The question:*" }}
+				{{ $intro := .description }}
+				{{ $more := "" }}
+				{{ if in .description $marker }}
+					{{ $parts := split .description $marker }}
+					{{ $intro = index $parts 0 }}
+					{{ $more = printf "%s%s" $marker (delimit (after 1 $parts) $marker) }}
+				{{ end }}
+				<div class="service-description">{{ $intro | replaceRE `(^|[^*])\*([^*\s][^*\n]*?)\*` "${1}**${2}**" | replaceRE `([^\n])\n` "${1}  \n" | markdownify }}</div>
+				{{ if $more }}
+				{{ $id := printf "service-more-%s" (.title | urlize) }}
+				<div class="service-more" id="{{ $id }}">
+					<div class="service-more-inner">
+						<div class="service-description">{{ $more | replaceRE `(^|[^*])\*([^*\s][^*\n]*?)\*` "${1}**${2}**" | replaceRE `([^\n])\n` "${1}  \n" | markdownify }}</div>
+					</div>
+				</div>
+				<button type="button" class="service-more-toggle" aria-expanded="false" aria-controls="{{ $id }}">More...</button>
+				{{ end }}
 				{{ if ne (printf "%v" .showButton) "false" }}
 				<div class="row">
-					<div class="col-md-12 text-center to-animate" style="margin-top: 60px">
-						<p><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="services-btn btn-lg btn btn-primary">{{ .button}}</a></p>
+					<div class="col-md-12 service-cta to-animate" style="margin-top: 60px">
+						<p><a href="{{ .url }}"{{ if not (hasPrefix .url "#") }} target="_blank" rel="noopener noreferrer"{{ end }} class="services-btn btn-lg btn btn-primary">{{ .button}}</a></p>
 					</div>
 				</div>
 				{{ end }}
@@ -34,4 +56,71 @@
 		{{ end }}
 
 	</div>
+	<style>
+		/* The theme's style.css sizes every div in .four-items to 40% wide (desktop)
+		   and adds a 50px bottom margin (mobile); opt the image and the "more" panel out. */
+		#fh5co-services .four-items .service-image,
+		#fh5co-services .four-items .service-more,
+		#fh5co-services .four-items .service-more-inner {
+			width: 100% !important;
+			margin-right: 0 !important;
+			margin-bottom: 0 !important;
+		}
+		#fh5co-services .four-items .service-image { margin-bottom: 30px !important; }
+		#fh5co-services .service-image img { width: 100%; height: auto; border-radius: 4px; }
+		#fh5co-services .service-more {
+			display: grid;
+			grid-template-rows: 0fr;
+			opacity: 0;
+			transition: grid-template-rows 0.5s ease, opacity 0.5s ease;
+		}
+		#fh5co-services .service-more.open { grid-template-rows: 1fr; opacity: 1; }
+		#fh5co-services .service-more-inner { overflow: hidden; min-height: 0; }
+		/* Inside the clipped inner box, so the gap only appears once revealed */
+		#fh5co-services .service-more-inner > .service-description { margin-top: 1.5em; }
+		#fh5co-services .service-more-toggle {
+			display: inline-block;
+			margin: 1em 0 0;
+			padding: 0;
+			background: none;
+			border: 0;
+			color: inherit;
+			font: inherit;
+			font-style: italic;
+			font-weight: 300;
+			cursor: pointer;
+		}
+		#fh5co-services .service-more-toggle:hover,
+		#fh5co-services .service-more-toggle:focus-visible {
+			font-weight: bold;
+			text-decoration: underline;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			#fh5co-services .service-more { transition: none; }
+		}
+		/* Left-aligned on desktop; centred on mobile to match the theme's centred text */
+		#fh5co-services .service-cta { text-align: left; padding-left: 0; }
+		@media screen and (max-width: 990px) {
+			#fh5co-services .service-cta { text-align: center; padding-left: 15px; }
+		}
+	</style>
+	<script>
+		document.querySelectorAll('#fh5co-services .service-more-toggle').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var panel = document.getElementById(btn.getAttribute('aria-controls'));
+				var open = panel.classList.toggle('open');
+				btn.setAttribute('aria-expanded', open);
+				btn.textContent = open ? 'Less' : 'More';
+			});
+		});
+		// In-page buttons (e.g. "Let's Chat" -> #fh5co-contact) smooth scroll, matching the nav menu
+		document.querySelectorAll('#fh5co-services .services-btn[href^="#"]').forEach(function (link) {
+			link.addEventListener('click', function (event) {
+				var target = document.getElementById(link.getAttribute('href').slice(1));
+				if (!target) return;
+				event.preventDefault();
+				target.scrollIntoView({ behavior: 'smooth' });
+			});
+		});
+	</script>
 </section>

@@ -201,11 +201,12 @@ googleAnalytics = "G-H79CLVEY76"
   # Services section
   [params.services]
     enable = true
-    title = "Current Projects"
+    title = "Recent Projects"
     description = "Constantly building tools to help communities of action."
 
     [[params.services.item]]
       title = "Alot"
+      image = "images/alot.png"
       description = """Turn every lawn into a commmunity garden. Alot matches people who love to garden with people who have land but are too busy to garden it.
 
 *The question:* Would gardeners be as interested as land owners?
@@ -224,6 +225,7 @@ googleAnalytics = "G-H79CLVEY76"
 
     [[params.services.item]]
       title = "Gather"
+      image = "images/gather.png"
       description = """A non-profit social network for driving communities of action. Member comms, projects and task management all in one place. 
 
 *The question:* Could the ethics of the platform overcome the cold start problem? Would nonprofits and community groups use a platform that their members had to sign up to?
@@ -241,14 +243,6 @@ The law should be that it’s illegal for communication networks to *advertise* 
       showButton = "false"
       url = "https://gatherthevillage.org/"
       button = "Connect Me"
-
-    [[params.services.item]]
-      title = "Campaignify"
-      description = "Smart tool so your movement can grow but your campaigner doesn't need to learn how to be a marketer too. Still in development, join the waitlist."
-      icon = "icon-rocket"
-      showButton = "true"
-      url = "https://campaignify.org"
-      button = "In Beta"
 
     [[params.services.item]]
       title = "Property Hazards Map"
@@ -285,7 +279,7 @@ The law should be that it’s illegal for communication networks to *advertise* 
     button = "Get in touch"
 
     [[params.work.row]]
-      img = "beach.jpeg"
+      img = "blue.png"
       alt = "growth marketing expert in social movements and community"
       url= "https://www.stitch.net/"
       title = "Stitch"
@@ -479,6 +473,14 @@ The law should be that it’s illegal for communication networks to *advertise* 
   link = "https://idealog.co.nz/etc/2017/05/kiss-your-brain-what-i-learned-when-i-lost-my-mind"
   date = "2017"
   writer = true
+
+
+
+[[params.media.project]]
+  title = "Churchill Trust Announces The 2027 Churchill Fellowships"
+  link = "https://www.scoop.co.nz/stories/AK2611/S00387/churchill-trust-announces-the-2027-churchill-fellowships.htm"
+  date = "2026"
+  writer = false
 
 [[params.media.project]]
   title = "Changing the world one empowered student at a time - EdGazette"
