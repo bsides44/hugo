@@ -29,21 +29,6 @@ googleAnalytics = "G-H79CLVEY76"
     productsTwo = ""
     casestudy = "Casestudy"
     productsweb = "Web"
-    
-    # You can add custom links before or after the default links
-    # Assign a weight to define the order
-    
-    # prepended links
-    #[[menu.prepend]]
-    #  url = "http://gohugo.io"
-    #  name = "Hugo"
-    #  weight = 10
-
-    # postpended links
-    #[[menu.postpend]]
-    #  url = "http://gohugo.io"
-    #  name = "External link"
-    #  weight = 10
   
   # Hero section
   [params.hero]
@@ -270,8 +255,8 @@ The law should be that it’s illegal for communication networks to *advertise* 
       description = "Home search tool that flags risks from climate change. The aim is to make it clear how inaction on climate change is impacting the wallets of New Zealand's biggest industry - property ownership."
       icon = "icon-home"
       showButton = "true"
-      url = "https://bsides44.github.io/property-shortlist/"
-      button = "Proof Of Concept"
+      url = "https://propertyshortlist.nz/"
+      button = "Make a Shortlist"
 
     [[params.services.item]]
       title = "What's next?"
